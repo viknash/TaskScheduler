@@ -68,7 +68,7 @@ namespace task_scheduler
     inline void alarm::sleep(wake_up_function _wake_up_func)
     {
         std::unique_lock< std::mutex > signal_lock(lock);
-        while (!_wake_up_func)
+        while (!_wake_up_func())
         {
             ts_print("sleep");
             sleeping = true;
