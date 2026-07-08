@@ -78,11 +78,8 @@ namespace task_scheduler
 
         class task_queue_type : public base_task_queue_type
         {
-            typedef base_task_queue_type super;
         public:
             task_queue_type(task_memory_allocator_type *allocator);
-            bool push_back(typename base_task< TMemInterface >::task_type * _new_task);
-            virtual ~task_queue_type() {}
         };
 
         /// <summary>
@@ -289,12 +286,6 @@ namespace task_scheduler
     base_task_graph< TMemInterface >::task_queue_type::task_queue_type(task_memory_allocator_type *allocator)
         : base_task_queue_type(allocator)
     {
-    }
-
-    template < class TMemInterface >
-    bool base_task_graph< TMemInterface >::task_queue_type::push_back(typename base_task< TMemInterface >::task_type * _new_task)
-    {
-        return super::push_back(_new_task);
     }
 
     template < class TMemInterface >

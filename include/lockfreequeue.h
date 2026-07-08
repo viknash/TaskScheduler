@@ -242,17 +242,17 @@ namespace task_scheduler {
         {
         }
 
-        virtual bool push_back(T newData) { return queue.push_back(newData); }
+        bool push_back(T newData) { return queue.push_back(newData); }
 
-        //virtual bool push_front(T newData) { return queue.push_front(newData); }
+        //bool push_front(T newData) { return queue.push_front(newData); }
 
-        virtual bool pop_front(T &val) { return queue.pop_front(val); }
+        bool pop_front(T &val) { return queue.pop_front(val); }
 
-        virtual bool pop_back(T &val) { return queue.pop_front(val); }
+        bool pop_back(T &val) { return queue.pop_front(val); }
 
-        virtual bool empty() const { return queue.empty(); }
+        bool empty() const { return queue.empty(); }
 
-        virtual ~lock_free_queue() {}
+        ~lock_free_queue() = default;
 
         TPolicy queue;
     };
